@@ -29,3 +29,14 @@ Sprite_Actor.prototype.updateMove = function() {
 };
 ```
 # 呼出
+このメソッドは、updateMain()メソッドで呼び出される。
+```
+Sprite_Battler.prototype.updateMain = function() {
+    if (this._battler.isSpriteVisible()) {
+        this.updateBitmap();
+        this.updateFrame();
+    }
+    this.updateMove();
+    this.updatePosition();
+};
+```
