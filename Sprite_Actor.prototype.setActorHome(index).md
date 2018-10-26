@@ -5,6 +5,11 @@
 サイドビュー戦闘でのアクタースプライトの立ち位置を設定しているメソッド。
 パーティーの並び順にこのメソッドを実行し、パーティー先頭の立ち位置(600, 480)を基準に
 一つ後ろになるごとにXを+32、Yを+48ずらしながら、立ち位置を変える。
+```
+Sprite_Actor.prototype.setActorHome = function(index) {
+    this.setHome(600 + index * 32, 280 + index * 48);
+};
+```
 
 このメソッドで設定された立ち位置は基準立ち位置になり、戦闘中この値は変更されることはない。
 戦闘中、アクタースプライトが動く場合には、移動距離用の変数が変動し、この基準立ち位置と加算することで、現在立ち位置を表示している。
@@ -25,12 +30,5 @@ Sprite_Actor.prototype.setBattler = function(battler) {
         this.startEntryMotion();
         this._stateSprite.setup(battler);
     }
-};
-```
-
-# コード
-```
-Sprite_Actor.prototype.setActorHome = function(index) {
-    this.setHome(600 + index * 32, 280 + index * 48);
 };
 ```
