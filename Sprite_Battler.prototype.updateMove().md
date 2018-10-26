@@ -19,7 +19,7 @@ Sprite_Battler.prototype.updateMove = function() {
 ```
 
 なお、アクタースプライトの場合は、以下のように継承される。
-アクターのスプライト用画像データが準備できな場合は、移動距離は更新されない。
+アクターのスプライト用画像データ`bitmap`が準備できな場合は、移動距離は更新されない。
 ```
 Sprite_Actor.prototype.updateMove = function() {
     var bitmap = this._mainSprite.bitmap;
