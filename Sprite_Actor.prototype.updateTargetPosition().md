@@ -3,7 +3,17 @@
 ## 概要
 戦闘中にアクタースプライトが前後に移動する処理を制御するメソッド。
 
-## 構文
+## 説明
+アクターのゲームデータ(`$gameActor`)、アクタースプライトの立ち位置、戦闘シーンの状態から判定し、どこに立つか決める。
+
+## 呼出
+* `Scene_Battle`クラスの`update()`
+    * `Spriteset_Battle`クラスの`update()`
+        * `Sprite_Actor`クラスの`update()`
+            * `Sprite_Actor`クラスの`updateMain()`
+                * `Sprite_Actor`クラスの`updateTargetPosition()`
+
+## コード
 ```
 Sprite_Actor.prototype.updateTargetPosition = function() {
     if (this._actor.isInputting() || this._actor.isActing()) {
@@ -15,7 +25,3 @@ Sprite_Actor.prototype.updateTargetPosition = function() {
     }
 };
 ```
-
-## 説明
-アクターのゲームデータ(`$gameActor`)、アクタースプライトの立ち位置、戦闘シーンの状態から判定し、どこに立つか決める。
-
