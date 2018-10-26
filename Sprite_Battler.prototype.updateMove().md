@@ -2,7 +2,7 @@
 バトラースプライトの移動距離を更新する。
 
 # 説明
-`startMove`で指定した移動時間に合わせたフレーム単位の移動距離を算出し、それを移動距離`_offsetX`と`_offsetY`に設定する。
+`startMove`で指定した目標移動距離`_targetOffsetX`、`_targetOffsetY`と、移動時間`_movementDuration`に合わせたフレーム単位の移動距離を算出し、それを移動距離`_offsetX`と`_offsetY`に設定する。
 ここで設定された移動距離は、`updatePosition()`メソッドにて基準立ち位置と加算されて、現在立ち位置を表示する。
 ```
 Sprite_Battler.prototype.updateMove = function() {
